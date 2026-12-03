@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rawool Parivar Caterers</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f5eee8;
+    color: #333;
+}
+
+.box {
+    background: white;
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 24px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+h2 {
+    text-align: center;
+    color: #873b32;
+}
+
+p {
+    line-height: 1.6;
+}
+
+input, textarea, button {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input, textarea {
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #873b32;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #642920;
+}
+
+.card-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.small-text {
+    text-align: center;
+    color: #666;
+}
+
+#businessCard, #quotation {
+    display: none;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1: LOGIN PAGE -->
+
+<div class="box" id="login">
+    <h2>Welcome 👋</h2>
+
+    <p class="small-text">
+        Rawool Parivar Caterers
+    </p>
+
+    <label for="username">Your Name</label>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Enter your name"
+        autocomplete="name"
+    >
+
+    <button onclick="loginUser()">
+        Login
+    </button>
+
+    <p id="error" style="color:red"></p>
+</div>
+
+
+<!-- STEP 2: VISITING CARD -->
+
+<div class="box" id="businessCard">
+
+    <h2>Rawool Parivar Caterers</h2>
+
+    <p id="welcome" class="small-text"></p>
+
+    <img
+        src="catering-card.jpg"
+        alt="Rawool Parivar Caterers Visiting Card"
+        class="card-image"
+    >
+
+    <p class="small-text">
+        सर्व प्रकारच्या पार्टीच्या ऑर्डर स्वीकारल्या जातील.
+    </p>
+
+    <button onclick="showQuotation()">
+        Get Catering Quotation
+    </button>
+
+</div>
+
+
+<!-- STEP 3: QUOTATION FORM -->
+
+<div class="box" id="quotation">
+
+    <h2>Catering Quotation</h2>
+
+    <p class="small-text">
+        Please fill in your event details.
+    </p>
+
+    <form onsubmit="sendQuotation(event)">
+
+        <label for="customer">Customer Name</label>
+        <input id="customer" required
+               placeholder="Enter full name">
+
+        <label for="phone">Mobile Number</label>
+        <input id="phone" type="tel"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               inputmode="numeric"
+               placeholder="10-digit mobile number"
+               required>
+
+        <label for="date">Event Date</label>
+        <input id="date" type="date" required>
+
+        <label for="guests">Number of Guests</label>
+        <input id="guests" type="number"
+               min="1" placeholder="e.g. 200" required>
+
+        <label for="menu">Required Menu</label>
+        <textarea id="menu" rows="4"
+          placeholder="Type your required menu here..."
+          required></textarea>
+
+        <label for="venue">Event Location</label>
+        <input id="venue"
+               placeholder="Enter event address"
+               required>
+
+        <label for="event">Event Type</label>
+        <input id="event"
+               placeholder="Wedding, Birthday, etc.">
+
+        <button type="submit">
+            Send Quotation on WhatsApp
+        </button>
+
+    </form>
+
+    <button onclick="goBack()">
+        Back to Visiting Card
+    </button>
+
+</div>
+
+
+<script>
+
+// LOGIN
+function loginUser() {
+
+    const name =
+        document.getElementById("username").value.trim();
+
+    if (name === "") {
+        document.getElementById("error").innerText =
+            "Please enter your name.";
+        return;
+    }
+
+    document.getElementById("login").style.display = "none";
+
+    document.getElementById("businessCard").style.display = "block";
+
+    document.getElementById("welcome").innerText =
+        "Welcome, " + name + "!";
+
+    document.getElementById("customer").value = name;
+}
+
+
+// OPEN QUOTATION FORM
+function showQuotation() {
+
+    document.getElementById("businessCard").style.display = "none";
+
+    document.getElementById("quotation").style.display = "block";
+}
+
+
+// BACK TO CARD
+function goBack() {
+
+    document.getElementById("quotation").style.display = "none";
+
+    document.getElementById("businessCard").style.display = "block";
+}
+
+
+// SEND WHATSAPP QUOTATION REQUEST
+function sendQuotation(event) {
+
+    event.preventDefault();
+
+    const customer =
+        document.getElementById("customer").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const date =
+        document.getElementById("date").value;
+
+    const guests =
+        document.getElementById("guests").value;
+
+    const menu =
+        document.getElementById("menu").value.trim();
+
+    const venue =
+        document.getElementById("venue").value.trim();
+
+    const eventType =
+        document.getElementById("event").value.trim() || "Not specified";
+
+    const message =
+`RAWOOL PARIVAR CATERERS - QUOTATION REQUEST
+
+Customer Name: ${customer}
+Mobile Number: ${phone}
+Event Date: ${date}
+Number of Guests: ${guests}
+Required Menu: ${menu}
+Event Location: ${venue}
+Event Type: ${eventType}
+
+Please provide a catering quotation.`;
+
+    const whatsappURL =
+        "https://wa.me/917875630204?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+</script>
+
+</body>
+</html>
