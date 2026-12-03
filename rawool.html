@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rawool Parivar Caterers</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fff3df, #ffe0b2);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #8b1e0f;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 16px;
+    }
+
+    .page {
+      display: none;
+      width: calc(100% - 24px);
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px #0002;
+      text-align: center;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h2 {
+      color: #8b1e0f;
+      margin-bottom: 20px;
+    }
+
+    .welcome {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.6;
+    }
+
+    button {
+      background: #b52b16;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      margin: 8px 5px;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #811b0d;
+    }
+
+    .whatsapp-btn {
+      background: #168b45;
+    }
+
+    .whatsapp-btn:hover {
+      background: #106b34;
+    }
+
+    .card-image {
+      display: block;
+      width: 100%;
+      max-width: 750px;
+      height: auto;
+      margin: 15px auto;
+      border: 2px solid #ead2ae;
+      border-radius: 8px;
+    }
+
+    .note {
+      color: #666;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    footer {
+      background: #8b1e0f;
+      color: white;
+      padding: 18px;
+      text-align: center;
+      margin-top: 30px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 23px;
+      }
+
+      .page {
+        padding: 18px 13px;
+      }
+
+      button {
+        width: 100%;
+        margin: 7px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Rawool Parivar Caterers</h1>
+    <p>Delicious Food and Excellent Catering for Every Occasion!</p>
+  </header>
+
+  <!-- PAGE 1: LOGIN -->
+  <section id="login" class="page active">
+    <h2>Login Page</h2>
+
+    <p class="welcome">
+      Welcome to Rawool Parivar Caterers.
+      Please enter your details to continue.
+    </p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Customer Name</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="Enter your full name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="mobile">Mobile Number</label>
+        <input
+          type="tel"
+          id="mobile"
+          placeholder="Enter 10-digit mobile number"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          inputmode="numeric"
+          required
+        >
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- PAGE 2: VISITING CARD -->
+  <section id="businessCard" class="page">
+    <h2>Our Visiting Card</h2>
+
+    <p class="welcome">
+      Welcome, <span id="customerName"></span>!<br>
+      Thank you for choosing Rawool Parivar Caterers.
+    </p>
+
+    <img
+      src="./catering-card.jpeg"
+      alt="Rawool Parivar Caterers Visiting Card"
+      class="card-image"
+    >
+
+    <button type="button" onclick="showPage('login')">
+      Back
+    </button>
+
+    <button type="button" onclick="showPage('menuPage')">
+      Next: View Menu Card
+    </button>
+  </section>
+
+  <!-- PAGE 3: MENU CARD -->
+  <section id="menuPage" class="page">
+    <h2>Our Menu Card</h2>
+
+    <p class="welcome">
+      Please view our menu and enter your required dishes
+      on the quotation page.
+    </p>
+
+    <img
+      src="./menu-card.png"
+      alt="Rawool Parivar Caterers Menu Card"
+      class="card-image"
+    >
+
+    <button type="button" onclick="showPage('businessCard')">
+      Back: Visiting Card
+    </button>
+
+    <button type="button" onclick="showPage('quotation')">
+      Next: Quotation Form
+    </button>
+  </section>
+
+  <!-- PAGE 4: QUOTATION FORM -->
+  <section id="quotation" class="page">
+    <h2>Quotation Form</h2>
+
+    <p class="welcome">
+      Enter your event details and the menu you require.
+      Your login details will be filled automatically.
+    </p>
+
+    <form id="quotationForm" onsubmit="sendQuotation(event)">
+
+      <div class="form-group">
+        <label for="qName">Customer Name</label>
+        <input
+          type="text"
+          id="qName"
+          placeholder="Customer name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="qMobile">Mobile Number</label>
+        <input
+          type="tel"
+          id="qMobile"
+          placeholder="10-digit mobile number"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          inputmode="numeric"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="eventDate">Event Date</label>
+        <input
+          type="date"
+          id="eventDate"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="eventType">Event Type</label>
+        <select id="eventType" required>
+          <option value="">Select Event Type</option>
+          <option value="Wedding">Wedding</option>
+          <option value="Engagement">Engagement</option>
+          <option value="Birthday Party">Birthday Party</option>
+          <option value="Housewarming">Housewarming</option>
+          <option value="Religious Function">Religious Function</option>
+          <option value="Corporate Event">Corporate Event</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="guests">Number of Guests</label>
+        <input
+          type="number"
+          id="guests"
+          min="1"
+          placeholder="Enter number of guests"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="eventPlace">Event Location</label>
+        <input
+          type="text"
+          id="eventPlace"
+          placeholder="Enter event location"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="menuItems">Required Menu</label>
+        <textarea
+          id="menuItems"
+          rows="6"
+          placeholder="Write your required menu items here...
+
+Example:
+1. Puri Bhaji
+2. Paneer Masala
+3. Jeera Rice
+4. Dal Tadka
+5. Gulab Jamun"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="whatsapp-btn">
+        Send Quotation via WhatsApp
+      </button>
+    </form>
+
+    <p class="note">
+      Your quotation details will be prepared in WhatsApp.
+      Please review the message and press Send.
+    </p>
+
+    <button type="button" onclick="showPage('menuPage')">
+      Back: Menu Card
+    </button>
+  </section>
+
+  <footer>
+    <p>© 2026 Rawool Parivar Caterers</p>
+    <p>Always Ready to Serve You!</p>
+  </footer>
+
+  <script>
+    // FUNCTION TO SWITCH BETWEEN PAGES
+    function showPage(pageId) {
+      const pages = document.querySelectorAll(".page");
+
+      pages.forEach(function(page) {
+        page.classList.remove("active");
+      });
+
+      const selectedPage = document.getElementById(pageId);
+
+      if (selectedPage) {
+        selectedPage.classList.add("active");
+        window.scrollTo(0, 0);
+      }
+    }
+
+    // LOGIN FORM
+    document.getElementById("loginForm").addEventListener(
+      "submit",
+      function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("username").value.trim();
+        const mobile = document.getElementById("mobile").value.trim();
+
+        if (!name || !/^[0-9]{10}$/.test(mobile)) {
+          alert("Please enter your name and a valid 10-digit mobile number.");
+          return;
+        }
+
+        // Transfer login details to quotation form
+        document.getElementById("qName").value = name;
+        document.getElementById("qMobile").value = mobile;
+
+        // Display customer name on visiting card page
+        document.getElementById("customerName").textContent = name;
+
+        // Open visiting card page
+        showPage("businessCard");
+      }
+    );
+
+    // SEND QUOTATION THROUGH WHATSAPP
+    function sendQuotation(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("qName").value.trim();
+      const mobile = document.getElementById("qMobile").value.trim();
+      const date = document.getElementById("eventDate").value;
+      const eventType = document.getElementById("eventType").value;
+      const guests = document.getElementById("guests").value;
+      const location = document.getElementById("eventPlace").value.trim();
+      const menu = document.getElementById("menuItems").value.trim();
+
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+
+      // Format date safely without an undefined function
+      const formattedDate = date
+        ? new Date(date + "T00:00:00").toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+          })
+        : "Not provided";
+
+      // Create WhatsApp message
+      const message = [
+        "RAWOOL PARIVAR CATERERS",
+        "CATERING QUOTATION REQUEST",
+        "",
+        "Customer Name: " + name,
+        "Mobile Number: " + mobile,
+        "Event Date: " + formattedDate,
+        "Event Type: " + eventType,
+        "Number of Guests: " + guests,
+        "Event Location: " + location,
+        "",
+        "Required Menu:",
+        menu,
+        "",
+        "Please provide a quotation for this event."
+      ].join("\n");
+
+      // Caterer's WhatsApp number with India's country code.
+      // Change this if the business WhatsApp number is different.
+      const whatsappNumber = "918010713797";
+
+      const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
+
+      // Open WhatsApp with the prepared message
+      window.location.href = whatsappURL;
+    }
+  </script>
+
+</body>
+</html>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+  apiKey: "AIzaSyCAybVo-zP2pWCkER2PXavrmy44JKemGDM",
+  authDomain: "rawool-caterers.firebaseapp.com",
+  projectId: "rawool-caterers",
+  storageBucket: "rawool-caterers.firebasestorage.app",
+  messagingSenderId: "896492124945",
+  appId: "1:896492124945:web:f32e0edf1d3932d3d5aab0",
+  measurementId: "G-DFNW7PL0CQ"
+};
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  console.log("Firebase connected successfully!");
+</script>
+</body>
+</html>
